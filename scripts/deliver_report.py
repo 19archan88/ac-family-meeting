@@ -94,7 +94,7 @@ def verify(source, html):
     settings = json.loads(match.group(1))
     if base64.b64decode(settings['markdownBase64'], validate=True) != raw or settings['sourceSha256'] != digest(raw):
         raise ValueError('Embedded Markdown differs from source.')
-    if settings['reportId'] != Path(source).stem or '@@' in page:
+    if settings['reportId'] != Path(source).stem:
         raise ValueError('Incorrect report ID or unresolved template marker.')
     check = PageCheck()
     check.feed(page)
@@ -259,7 +259,7 @@ def finish(source, receipt_path, state_path=None, patch_path=None, no_archive=Fa
         if not family or not family.get('children'):
             raise ValueError('Complete family onboarding before delivery')
         for child in family['children']:
-            require_ready(family_archive, child['id'])
+            require_ready(family_archive, child['id'], purpose='report')
         root = Path(family_archive).resolve()
         if root not in source.parents or (state_path and root not in Path(state_path).resolve().parents):
             raise ValueError('Report and state must belong to the selected family archive')

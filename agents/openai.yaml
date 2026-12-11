@@ -1,4 +1,4 @@
 interface:
   display_name: "ac-family-meeting"
-  short_description: "整理家庭会议与成长档案，先打开正文供阅读，完成检查归档后自动打开HTML，交付全文和文件"
-  default_prompt: "请使用 $ac-family-meeting 处理家庭会议记录，首次使用请提醒我配置孩子及家庭成员资料、年龄年级规则和校历，校验日期和届数后，先完成并打开 Markdown 全文供我阅读，提示后自动继续生成 HTML、检查归档并自动打开最终 HTML 阅读版，最后在对话交付完整报告及文件链接，PDF、PNG 按需生成。"
+  short_description: "通用版｜家庭会议筹备、流程卡与共读手册，以及一体化复盘和成长档案"
+  default_prompt: "请使用 $ac-family-meeting 通用版帮助我筹备或复盘家庭会议。先根据已有信息判断家庭所处阶段，提供适用流程卡和共读手册入口；已有转写时优先处理材料，必要设置按需补充，报告按约定方式交付。"

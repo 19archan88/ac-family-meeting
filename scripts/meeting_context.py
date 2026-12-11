@@ -7,20 +7,30 @@ from pathlib import Path
 from family_context import parse_date, child_context
 
 
+def validate_semesters(semesters):
+    """Validate the same calendar at profile-save and calculation boundaries."""
+    if not isinstance(semesters, list):
+        raise ValueError('semesters must be a list')
+    ranges=[]
+    keys=set()
+    for term in semesters:
+        if not isinstance(term, dict) or not all(isinstance(term.get(k), str) for k in ('key', 'start', 'end')):
+            raise ValueError('Each semester needs string key, start and end fields')
+        start,end=parse_date(term['start']),parse_date(term['end'])
+        if end < start or not term['key'].strip() or term['key'] in keys:
+            raise ValueError('Invalid or duplicate semester')
+        keys.add(term['key'])
+        ranges.append((start,end,term))
+    ranges.sort(key=lambda value:value[0])
+    for previous,current in zip(ranges,ranges[1:]):
+        if current[0] <= previous[1]:
+            raise ValueError('Semester ranges overlap')
+    return ranges
+
+
 def period_context(day, semesters=None):
     if semesters is not None:
-        ranges=[]
-        keys=set()
-        for term in semesters:
-            start,end=parse_date(term['start']),parse_date(term['end'])
-            if end < start or not term.get('key') or term['key'] in keys:
-                raise ValueError('Invalid or duplicate semester')
-            keys.add(term['key'])
-            ranges.append((start,end,term))
-        ranges.sort(key=lambda value:value[0])
-        for previous,current in zip(ranges,ranges[1:]):
-            if current[0] <= previous[1]:
-                raise ValueError('Semester ranges overlap')
+        ranges=validate_semesters(semesters)
         matches=[term for start,end,term in ranges if start <= day <= end]
         return {'month':day.strftime('%Y-%m'),'year':day.year,
                 'semester':matches[0] if matches else None,

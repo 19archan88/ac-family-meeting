@@ -1,0 +1,37 @@
+{
+  "toolkit_version": "2.1.5",
+  "edition": "public",
+  "content_sha256": "e8793b8b0a4b89474ed51aa5c0194eb852b0b91b8c79b9f34d78eb28778be4d5",
+  "items": {
+    "first-meeting": {
+      "pages": 1,
+      "orientation": "landscape",
+      "files": {
+        "md": "4416fa00a5ac08c7e8b176ad6ecf0abae4b9bdd9db964deabfa1676913076f83",
+        "html": "6934903e83225912943d984245af31d06411140d65b1830a37720bcb100106a6",
+        "docx": "ecd12709edb304bf54d41e773a87502500e4f088fbe26c51287c61a5da92320e",
+        "pdf": "1e87502f0707aaec3a9c93a441cf0b5579eed8f985ee7fd037fc66af96a54468"
+      }
+    },
+    "weekly-meeting": {
+      "pages": 1,
+      "orientation": "landscape",
+      "files": {
+        "md": "4f8dd60374ba993082df6024dcd2b47c4365b54f64999f29020c9b834201ab42",
+        "html": "ef405850af8a9a8bdea6a0c660bcc4995758b3a188c5c6e44c7561784be31405",
+        "docx": "b01b41e5b9900659fa5f090d56ed282c9076b89208917afed2dbd29c74381f5f",
+        "pdf": "37b705aebecc9eaad2f69fc9a6685b5cd55c2da9ff2b227fb11e3623bfb58259"
+      }
+    },
+    "family-handbook": {
+      "pages": 4,
+      "orientation": "portrait",
+      "files": {
+        "md": "d21179fd4cb68c846efa588ce7003be07b5c2096706d7f9be64061336da1c35e",
+        "html": "4a8aa1675c0e04a3bb76090b0c5b5b80b5e97b50e9978e1ff29ce761f2ee82fe",
+        "docx": "db00374f7ff2ce3c58abbecb7027fda7eea1b2348cc17d43e01a0236024baa3e",
+        "pdf": "6f33cd53f6090432a3c4c7b034720f4a6c1c79ed3d48ededd1c149cff0fdb171"
+      }
+    }
+  }
+}

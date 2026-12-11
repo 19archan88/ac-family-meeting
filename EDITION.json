@@ -1,0 +1,12 @@
+{
+  "skill_name": "ac-family-meeting",
+  "edition": "public",
+  "edition_label": "通用版",
+  "release_version": "2026.12.11.5",
+  "render_version": "2.1.3",
+  "invocation": "$ac-family-meeting",
+  "recommended_package": "ac-family-meeting-public.zip",
+  "installation": "Choose one edition per skill directory; keep private archives outside the skill.",
+  "data_policy": "No author-family defaults; configure your own private family profile.",
+  "toolkit_version": "2.1.5"
+}

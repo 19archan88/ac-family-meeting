@@ -9,6 +9,7 @@ import re
 import tempfile
 import uuid
 from family_context import parse_date, child_context
+from meeting_context import validate_semesters
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,7 +70,11 @@ def merge(old, patch, _path=()):
 
 def status(profile, child_id=None):
     if profile is None:
-        return {'state': 'not_started', 'ready': False, 'missing': ['initialization']}
+        return {'state': 'not_started', 'ready': False, 'missing': ['initialization'],
+                'report_ready': False, 'report_unanswered': ['initialization'],
+                'later_setup': [], 'acknowledged': False}
+    semesters = profile.get('semesters')
+    validate_semesters([] if semesters is None else semesters)
     children = profile.get('children', [])
     if not isinstance(children, list):
         raise ValueError('children must be a list')
@@ -120,9 +125,14 @@ def status(profile, child_id=None):
     unanswered = [key for key in missing if decisions.get(key) not in ('deferred', 'declined')]
     acknowledged = profile.get('onboarding', {}).get('acknowledged') is True
     ready = acknowledged and child is not None and not unanswered
+    # Ordinary reports can state unknown age/school; never invent a deferral.
+    report_unanswered = [key for key in unanswered if key not in ('age', 'school')]
+    report_ready = acknowledged and child is not None and not report_unanswered
     return {'state': 'complete' if ready and not missing else 'partial',
             'ready': ready, 'child_id': child_id, 'missing': missing,
-            'unanswered': unanswered, 'acknowledged': acknowledged}
+            'unanswered': unanswered, 'acknowledged': acknowledged,
+            'report_ready': report_ready, 'report_unanswered': report_unanswered,
+            'later_setup': [key for key in missing if key in ('age', 'school')]}
 
 
 def update_profile(archive, patch, confirmed=False):
@@ -166,10 +176,12 @@ def update_profile(archive, patch, confirmed=False):
     return value
 
 
-def require_ready(archive, child_id=None):
+def require_ready(archive, child_id=None, purpose='full'):
+    if purpose not in ('full', 'report'):
+        raise ValueError('Unknown readiness purpose')
     value = read_profile(archive)
     result = status(value, child_id)
-    if not result['ready']:
+    if not result.get('report_ready' if purpose == 'report' else 'ready', False):
         raise ValueError('Initialization requires user response: ' + json.dumps(result, ensure_ascii=False))
     return value, result['child_id']
 
